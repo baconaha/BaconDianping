@@ -51,6 +51,7 @@ button{cursor:pointer}
 .thumb{width:92px;height:92px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:26px;letter-spacing:1px;position:relative;overflow:hidden}
 .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(0,0,0,.18))}
 .thumb b{position:relative;z-index:1}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
 .r1{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
 .nm{font-size:17px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .st{flex:none;font-size:13px;margin-top:2px}
@@ -153,7 +154,7 @@ const CATS={
         ['银行服务',/bank|atm|money|insurance|post office|remit/],['书店文具礼品',/book|station|gift|toy|hobby/]]
 };
 const catOf=(g,t)=>{const s=t.toLowerCase();for(const [n,re] of CATS[g])if(re.test(s))return n;return '其他'};
-const FIELDS=['id','displayName','rating','userRatingCount','primaryType','primaryTypeDisplayName','priceLevel','formattedAddress','googleMapsURI','location','regularOpeningHours','utcOffsetMinutes','businessStatus'];
+const FIELDS=['id','displayName','rating','userRatingCount','primaryType','primaryTypeDisplayName','priceLevel','formattedAddress','googleMapsURI','location','regularOpeningHours','utcOffsetMinutes','businessStatus','photos'];
 const PRICE={INEXPENSIVE:'$',MODERATE:'$$',EXPENSIVE:'$$$',VERY_EXPENSIVE:'$$$$'};
 const SORTS={smart:'智能排序',rating:'评分最高',count:'评论最多'};
 const QUICK=[['r45','4.5分以上'],['r40','4.0分以上'],['open','营业中'],['c100','评论100+']];
@@ -212,7 +213,7 @@ function boundsOf(m){
 
 async function scan(force){
   const m=st.mall;if(!m){render();return}
-  const ck=`scan:${m.id}:${st.group}`,hit=LS.get(ck,null);
+  const ck=`scan2:${m.id}:${st.group}`,hit=LS.get(ck,null);
   if(!force&&hit&&Date.now()-hit.t<TTL){st.items=hit.items;render();return}
   showErr('');
   try{await loadMaps()}catch(e){showErr(e.message);return}
@@ -237,7 +238,7 @@ function slim(p){
     type:p.primaryTypeDisplayName||(p.primaryType||'Other').replace(/_/g,' ').replace(/^\w/,c=>c.toUpperCase()),
     price:p.priceLevel||null,addr:p.formattedAddress||'',uri:p.googleMapsURI||'',
     per:oh?.periods?.map(x=>({o:x.open&&[x.open.day,x.open.hour,x.open.minute],c:x.close&&[x.close.day,x.close.hour,x.close.minute]}))||null,
-    off:p.utcOffsetMinutes??null};
+    off:p.utcOffsetMinutes??null,photo:p.photos?.[0]?.name||null,pby:p.photos?.[0]?.authorAttributions?.[0]?.displayName||''};
 }
 function openNow(it){
   if(!it.per||it.off==null)return null;
@@ -301,7 +302,7 @@ function render(){
   $('#list').innerHTML=list.length?list.map(it=>{
     const pct=it.rating==null?0:it.rating/5*100,rk=rank[it.id];
     return `<a class="card" href="${esc(it.uri)}" target="_blank" rel="noopener">
-      <div class="thumb" style="background:hsl(${hue(it.name)} 55% 48%)"><b>${esc(initials(it.name))}</b></div>
+      <div class="thumb" style="background:hsl(${hue(it.name)} 55% 48%)"><b>${esc(initials(it.name))}</b>${it.photo&&st.key?`<img loading="lazy" alt="" title="${esc(it.pby?'照片：'+it.pby:'')}" src="https://places.googleapis.com/v1/${esc(it.photo)}/media?maxWidthPx=240&key=${encodeURIComponent(st.key)}" onerror="this.remove()">`:''}</div>
       <div>
         <div class="r1"><div class="nm">${esc(it.name)}</div>${it.open==null?'':`<span class="st ${it.open?'y':'n'}">${it.open?'营业中':'已打烊'}</span>`}</div>
         <div class="r2"><span class="stars">★★★★★<i style="width:${pct}%">★★★★★</i></span>
