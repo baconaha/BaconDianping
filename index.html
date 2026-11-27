@@ -144,7 +144,7 @@ $('#f').addEventListener('submit',async e=>{
   $('#go').disabled=true;
   try{
     await loadMaps();
-    const {places}=await Place.searchText({textQuery:q,fields:['id','displayName','formattedAddress','location','viewport'],maxResultCount:5,region:'sg'});
+    const {places}=await Place.searchByText({textQuery:q,fields:['id','displayName','formattedAddress','location','viewport'],maxResultCount:5,region:'sg'});
     if(!places.length){$('#picks').innerHTML='<div>没找到</div>';return}
     $('#picks').innerHTML=places.map((p,i)=>`<button type="button" data-i="${i}">${esc(p.displayName)}<small>${esc(p.formattedAddress)}</small></button>`).join('');
     $('#picks').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;pickMall(places[+b.dataset.i])};
@@ -180,7 +180,7 @@ async function scan(force){
   let fails=0;
   const work=async q=>{
     try{
-      const {places}=await Place.searchText({textQuery:q,locationRestriction:b,fields:FIELDS,maxResultCount:20,language:'en',region:'sg'});
+      const {places}=await Place.searchByText({textQuery:q,locationRestriction:b,fields:FIELDS,maxResultCount:20,language:'en',region:'sg'});
       for(const p of places)if(p.businessStatus!=='CLOSED_PERMANENTLY'&&!got.has(p.id))got.set(p.id,slim(p));
     }catch(e){fails++;if(fails===1)showErr('部分查询失败：'+(e.message||e))}
     done++;tick();
