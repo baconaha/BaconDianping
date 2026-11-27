@@ -4,131 +4,175 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="商场目录">
-<meta name="theme-color" content="#0b1f4b">
-<title>商场店铺目录</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="apple-mobile-web-app-title" content="BaconDianping">
+<meta name="theme-color" content="#ffffff">
+<title>BaconDianping</title>
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#f4f6fa,#070f26);--card:light-dark(#fff,#0f1a38);--ink:light-dark(#121826,#e8ecf6);
---mute:light-dark(#5b6478,#9aa5c0);--line:light-dark(#e1e6ef,#1e2a4d);--band:#0b1f4b;--acc:#e0115f;
---chip:light-dark(#eef1f7,#16224a);--ok:light-dark(#137a3e,#4cd685);--bad:light-dark(#b3261e,#ff8a80)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-button,input,select{font:inherit;color:inherit}
-header{background:var(--band);color:#fff;padding:calc(env(safe-area-inset-top) + 18px) max(16px,env(safe-area-inset-right)) 18px max(16px,env(safe-area-inset-left))}
-h1{font:700 26px/1.1 "Red Hat Display",sans-serif;margin:0 0 12px}
-h1 small{display:block;font:500 14px "Red Hat Text",sans-serif;opacity:.75;margin-top:4px}
-.search{display:flex;gap:8px}
-.search input{flex:1;height:46px;border-radius:12px;border:0;padding:0 14px;font-size:16px;background:#fff;color:#121826}
-.btn{height:46px;padding:0 16px;border-radius:12px;border:0;background:var(--acc);color:#fff;font-weight:600;cursor:pointer;white-space:nowrap}
-.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
-.btn:disabled{opacity:.5}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.picks{display:grid;gap:6px;margin-top:10px}
-.picks button{text-align:left;border:0;border-radius:10px;padding:10px 12px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
-.picks small{display:block;opacity:.7}
-details.set{margin-top:10px;font-size:14px}
-details.set summary{cursor:pointer;opacity:.85;min-height:32px;display:flex;align-items:center}
-details.set input{width:100%;height:42px;border-radius:10px;border:0;padding:0 12px;margin:6px 0;font-size:16px}
-details.set p{margin:4px 0;opacity:.8}
-main{padding:0 max(12px,env(safe-area-inset-left)) calc(24px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 8px;border-bottom:1px solid var(--line)}
-.mall{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-.mall b{font:700 19px "Red Hat Display",sans-serif}
-.mall span{color:var(--mute);font-size:13px}
-.seg{display:flex;background:var(--chip);border-radius:12px;padding:3px;gap:3px}
-.seg button{flex:1;border:0;background:transparent;height:38px;border-radius:9px;font-weight:600;font-size:14px;cursor:pointer;color:var(--mute)}
-.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
-.row{display:flex;gap:8px;margin-top:8px;align-items:center}
-.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
-.scroll::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;height:36px;padding:0 12px;font-size:14px;cursor:pointer;white-space:nowrap}
-.chip i{font-style:normal;color:var(--mute);margin-left:4px;font-size:12px}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip[aria-pressed=true] i{color:inherit;opacity:.7}
-.lbl{flex:none;font-size:13px;color:var(--mute)}
-.status{padding:14px 2px;color:var(--mute);font-size:14px}
-.prog{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
-.prog div{height:100%;background:var(--acc);width:0;transition:width .2s}
-.list{display:grid;gap:8px;margin-top:10px}
-.card{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-decoration:none;color:inherit}
-.score{height:52px;border-radius:12px;display:grid;place-items:center;font:700 20px "Red Hat Display",sans-serif;color:#fff;line-height:1}
-.score small{font:500 10px "Red Hat Text",sans-serif;opacity:.85}
-.nm{font-weight:600;font-size:16px;line-height:1.3}
-.meta{font-size:13px;color:var(--mute);margin-top:2px}
-.meta span+span::before{content:" · "}
-.op{font-size:13px;margin-top:2px}
-.op.y{color:var(--ok)}.op.n{color:var(--bad)}
-.empty{text-align:center;padding:40px 12px;color:var(--mute)}
-footer{text-align:center;font-size:12px;color:var(--mute);padding:20px 0}
-.err{background:light-dark(#fde8ec,#3a0f1f);color:var(--bad);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:14px}
+:root{--o:#ff6633;--o2:#fff1ea;--ink:#1a1a1a;--mute:#8c8c8c;--line:#f0f0f0;--bg:#fff;--chip:#f5f5f5;--gold:#ff8a00}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.4 -apple-system,"PingFang SC","Helvetica Neue",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit;background:none;border:0}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+.wrap{max-width:600px;margin:0 auto}
+.top{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 14px 8px}
+.title{font-size:26px;font-weight:800;display:flex;align-items:center;gap:2px}
+.loc{display:flex;align-items:center;gap:3px;font-size:17px;font-weight:700;flex:1;min-height:44px}
+.loc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.caret{font-size:11px;color:var(--ink)}
+.icon{width:44px;height:44px;display:grid;place-items:center;color:#333}
+.sbar{display:flex;align-items:center;margin:0 12px;border:2px solid var(--o);border-radius:24px;height:46px;padding-left:12px;gap:8px}
+.sbar input{flex:1;font-size:16px;outline:0;height:100%}
+.sbar input::placeholder{color:#b5b5b5}
+.sbar button{background:var(--o);color:#fff;font-weight:700;font-size:16px;height:36px;padding:0 20px;border-radius:20px;margin-right:3px}
+.stick{position:sticky;top:0;z-index:20;background:var(--bg)}
+.tabs{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;padding:14px 16px 6px}
+.tabs::-webkit-scrollbar,.quick::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font-size:17px;font-weight:600;color:#555;position:relative;padding:4px 0 8px;white-space:nowrap}
+.tabs button i{font-style:normal;font-size:11px;color:var(--mute);margin-left:2px;font-weight:400}
+.tabs button[aria-pressed=true]{color:var(--ink);font-weight:800}
+.tabs button[aria-pressed=true]::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:6px;border-radius:3px;background:var(--o);opacity:.8;z-index:-1}
+.drops{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.drops button{height:44px;font-size:15px;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+.drops button.on{color:var(--o);font-weight:600}
+.drops button::after{content:"";border:4px solid transparent;border-top:5px solid #aaa;margin-top:5px}
+.drops button.on::after{border-top-color:var(--o)}
+.quick{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 12px}
+.quick button{flex:none;background:var(--chip);border-radius:18px;height:34px;padding:0 14px;font-size:14px;white-space:nowrap;border:1px solid transparent}
+.quick button[aria-pressed=true]{background:var(--o2);color:var(--o);border-color:var(--o)}
+.sheet{position:absolute;left:0;right:0;top:100%;background:#fff;border-radius:0 0 14px 14px;box-shadow:0 10px 20px rgba(0,0,0,.08);max-height:60vh;overflow:auto;z-index:2}
+.sheet button.opt{display:flex;justify-content:space-between;width:100%;text-align:left;padding:0 18px;height:48px;align-items:center;border-bottom:1px solid var(--line);font-size:15px}
+.sheet button.opt i{font-style:normal;color:var(--mute);font-size:13px}
+.sheet button.opt[aria-pressed=true]{color:var(--o);font-weight:600}
+.sheet button.opt[aria-pressed=true]::after{content:"✓";margin-left:8px}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:15}
+.list{padding:0 12px calc(20px + env(safe-area-inset-bottom))}
+.card{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.thumb{width:92px;height:92px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:26px;letter-spacing:1px;position:relative;overflow:hidden}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(0,0,0,.18))}
+.thumb b{position:relative;z-index:1}
+.r1{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.nm{font-size:17px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.st{flex:none;font-size:13px;margin-top:2px}
+.st.y{color:#1aa35a}.st.n{color:var(--mute)}
+.r2{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:14px;color:#555;flex-wrap:wrap}
+.stars{position:relative;display:inline-block;font-size:14px;letter-spacing:1px;color:#e6e6e6;line-height:1}
+.stars i{position:absolute;inset:0;overflow:hidden;color:var(--o);font-style:normal;white-space:nowrap}
+.rt{color:var(--o);font-weight:700;font-size:15px}
+.r3{font-size:14px;color:var(--mute);margin-top:4px}
+.r3 span+span::before{content:"  ";white-space:pre}
+.tag{display:inline-flex;align-items:center;margin-top:6px;background:#fff5ec;color:#c4560e;border-radius:4px;font-size:13px;height:24px;padding-right:8px;overflow:hidden;max-width:100%}
+.tag em{font-style:normal;background:#ffe2cc;color:#c4560e;font-weight:700;height:100%;display:grid;place-items:center;padding:0 6px;margin-right:6px}
+.empty{text-align:center;color:var(--mute);padding:60px 20px;font-size:14px}
+.status{padding:14px 16px;color:var(--mute);font-size:14px}
+.prog{height:3px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+.prog div{height:100%;width:0;background:var(--o);transition:width .2s}
+.err{margin:10px 12px 0;background:#fff1f0;color:#cf1322;border-radius:8px;padding:10px 12px;font-size:14px}
+.foot{text-align:center;color:#bbb;font-size:12px;padding:16px 0 24px}
+.panel{position:fixed;inset:0;background:#fff;z-index:30;overflow:auto;padding:calc(env(safe-area-inset-top) + 12px) 16px 24px}
+.panel h2{font-size:22px;font-weight:800;margin:6px 0 14px;display:flex;justify-content:space-between;align-items:center}
+.panel .sbar{margin:0}
+.picks{margin-top:10px}
+.picks button{display:block;width:100%;text-align:left;padding:12px 4px;border-bottom:1px solid var(--line)}
+.picks small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.field{margin-top:26px}
+.field label{font-weight:700;display:block;margin-bottom:6px}
+.field input{width:100%;height:44px;border:1px solid #ddd;border-radius:10px;padding:0 12px;font-size:16px}
+.field p{color:var(--mute);font-size:13px;margin-top:6px}
 @media (prefers-reduced-motion:reduce){.prog div{transition:none}}
 </style>
 </head>
 <body>
-<header>
-  <h1>商场店铺目录<small>按细分类筛选，按评分排序</small></h1>
-  <form class="search" id="f">
-    <input id="q" placeholder="商场名，如 AMK Hub" autocomplete="off" enterkeyhint="search">
-    <button class="btn" id="go">搜索</button>
-  </form>
-  <div class="picks" id="picks"></div>
-  <details class="set" id="set">
-    <summary>API key 设置</summary>
-    <input id="key" placeholder="Google Maps API key" autocomplete="off" spellcheck="false">
-    <p>key 只存在这台设备的浏览器里。需要在 Google Cloud 开启 Maps JavaScript API 和 Places API (New)。</p>
-  </details>
-</header>
-<main>
-  <div id="err"></div>
-  <div class="bar" id="bar" hidden>
-    <div class="mall"><div><b id="mname"></b><br><span id="mcount"></span></div><button class="btn ghost" id="refresh" type="button">刷新</button></div>
-    <div class="seg" id="group">
-      <button type="button" data-g="food" aria-pressed="true">吃喝</button>
-      <button type="button" data-g="shop" aria-pressed="false">购物与服务</button>
-    </div>
-    <div class="seg" id="sort" style="margin-top:8px">
-      <button type="button" data-s="smart" aria-pressed="true">综合</button>
-      <button type="button" data-s="rating" aria-pressed="false">评分</button>
-      <button type="button" data-s="count" aria-pressed="false">评论数</button>
-    </div>
-    <div class="row"><span class="lbl">筛选</span><div class="scroll" id="flt"></div></div>
-    <div class="row"><span class="lbl">分类</span><div class="scroll" id="types"></div></div>
+<div class="wrap">
+  <div class="top">
+    <button class="title" id="grp" type="button"><span id="grpname">美食</span><span class="caret">▼</span></button>
+    <button class="loc" id="loc" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
+      <span id="locname">选择商场</span><span class="caret">▼</span>
+    </button>
+    <button class="icon" id="refresh" type="button" aria-label="刷新数据">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+    </button>
   </div>
+  <form class="sbar" id="sf">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="kw" placeholder="搜索店名或类型" enterkeyhint="search" autocomplete="off">
+    <button>搜索</button>
+  </form>
+  <div id="err"></div>
+  <div class="stick" id="stick">
+    <nav class="tabs" id="tabs"></nav>
+    <div class="drops">
+      <button type="button" data-d="sub" id="dsub">分类</button>
+      <button type="button" data-d="sort" id="dsort">智能排序</button>
+      <button type="button" data-d="flt" id="dflt">筛选</button>
+    </div>
+    <div class="quick" id="quick"></div>
+    <div class="sheet" id="sheet" hidden></div>
+  </div>
+  <div class="mask" id="mask" hidden></div>
   <div class="status" id="status" hidden><span id="stext"></span><div class="prog"><div id="pbar"></div></div></div>
   <div class="list" id="list"></div>
-  <div class="empty" id="hint">输入商场名开始。<br>“综合”排序会让评论太少的高分店往后排。</div>
-  <footer>数据来自 Google Maps</footer>
-</main>
+  <div class="foot">数据来自 Google Maps</div>
+</div>
+
+<div class="panel" id="panel" hidden>
+  <h2>选择商场<button class="icon" id="pclose" type="button" aria-label="关闭">✕</button></h2>
+  <form class="sbar" id="mf">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="mq" placeholder="商场名，如 AMK Hub" enterkeyhint="search" autocomplete="off">
+    <button id="mgo">搜索</button>
+  </form>
+  <div id="perr"></div>
+  <div class="picks" id="picks"></div>
+  <div class="field">
+    <label for="key">Google Maps API key</label>
+    <input id="key" autocomplete="off" spellcheck="false" placeholder="粘贴 key">
+    <p>只存在这台设备的浏览器里。需要开通 Maps JavaScript API 和 Places API (New)。</p>
+  </div>
+</div>
+
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+
 const QUERIES={
   food:['restaurant','cafe','coffee','bakery','dessert','bubble tea','juice','fast food','food court','hawker','japanese restaurant','chinese restaurant','korean restaurant','western restaurant','thai restaurant','noodles','hotpot','snacks'],
   shop:['shop','clothing store','shoe store','cosmetics','beauty salon','hair salon','pharmacy','supermarket','electronics store','mobile phone shop','bookstore','optician','jewelry store','gift shop','toy store','sports store','bank','clinic','tuition centre']
 };
+// 大类：按顺序匹配，第一个命中的生效
+const CATS={
+  food:[['餐厅',/restaurant/],['咖啡',/caf[eé]|coffee/],['奶茶饮品',/tea|juice|bubble|drink|beverage|smoothie/],
+        ['面包甜品',/bak|dessert|cake|ice cream|pastr|confection|chocolate|donut|patisserie/],
+        ['小吃简餐',/food court|hawker|fast food|snack|takeaway|deli|sandwich|stall|kiosk|meal/]],
+  shop:[['服饰鞋包',/cloth|shoe|bag|fashion|apparel|accessor|boutique|leather/],['美容美发',/beauty|salon|hair|cosmetic|nail|spa|barber|skin|massage/],
+        ['超市便利',/supermarket|grocery|convenience|market|department/],['数码电器',/electronic|phone|computer|appliance|camera|gadget/],
+        ['医疗健康',/pharmac|drug|clinic|doctor|dental|dentist|optic|medical|health|physio/],['教育',/tuition|school|education|learning|academy|enrichment/],
+        ['银行服务',/bank|atm|money|insurance|post office|remit/],['书店文具礼品',/book|station|gift|toy|hobby/]]
+};
+const catOf=(g,t)=>{const s=t.toLowerCase();for(const [n,re] of CATS[g])if(re.test(s))return n;return '其他'};
 const FIELDS=['id','displayName','rating','userRatingCount','primaryType','primaryTypeDisplayName','priceLevel','formattedAddress','googleMapsURI','location','regularOpeningHours','utcOffsetMinutes','businessStatus'];
-const PRICE={FREE:'免费',INEXPENSIVE:'$',MODERATE:'$$',EXPENSIVE:'$$$',VERY_EXPENSIVE:'$$$$'};
+const PRICE={INEXPENSIVE:'$',MODERATE:'$$',EXPENSIVE:'$$$',VERY_EXPENSIVE:'$$$$'};
+const SORTS={smart:'智能排序',rating:'评分最高',count:'评论最多'};
+const QUICK=[['r45','4.5分以上'],['r40','4.0分以上'],['open','营业中'],['c100','评论100+']];
+const FLT=[['inmall','仅显示商场内'],['rated','隐藏无评分']];
 const TTL=7*864e5;
 
-const st={key:LS.get('key',''),mall:LS.get('mall',null),group:'food',sort:'smart',types:new Set(),
-  f:{r40:false,r45:false,open:false,inmall:true,c30:false},items:[]};
-let Place=null;
+const st={key:LS.get('key',''),mall:LS.get('mall',null),group:LS.get('group','food'),cat:'全部',sub:'',sort:'smart',kw:'',
+  f:{r45:false,r40:false,open:false,c100:false,inmall:true,rated:false},items:[]};
+let Place=null,sheet=null;
 
-const showErr=m=>{$('#err').innerHTML=m?`<div class="err">${esc(m)}</div>`:''};
+const showErr=(m,el='#err')=>{$(el).innerHTML=m?`<div class="err">${esc(m)}</div>`:''};
 $('#key').value=st.key;
-if(!st.key)$('#set').open=true;
 $('#key').addEventListener('change',e=>{st.key=e.target.value.trim();LS.set('key',st.key);Place=null});
 
 function loadMaps(){
   if(Place)return Promise.resolve(Place);
-  if(!st.key){$('#set').open=true;return Promise.reject(new Error('先填 API key'))}
+  if(!st.key){openPanel();return Promise.reject(new Error('先在下方填 API key'))}
   return new Promise((res,rej)=>{
-    window.gm_authFailure=()=>rej(new Error('API key 无效或没开通相应 API'));
+    window.gm_authFailure=()=>rej(new Error('API key 无效，或没开通相应 API，或网址不在 key 的允许范围内'));
     window.__mapsReady=async()=>{try{({Place}=await google.maps.importLibrary('places'));res(Place)}catch(e){rej(e)}};
     const s=document.createElement('script');
     s.src=`https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(st.key)}&v=weekly&language=en&loading=async&callback=__mapsReady`;
@@ -137,56 +181,51 @@ function loadMaps(){
   });
 }
 
-// 商场搜索
-$('#f').addEventListener('submit',async e=>{
-  e.preventDefault();showErr('');
-  const q=$('#q').value.trim();if(!q)return;
-  $('#go').disabled=true;
+// —— 商场选择面板
+const openPanel=()=>{$('#panel').hidden=false;setTimeout(()=>$(st.key?'#mq':'#key').focus(),50)};
+$('#loc').addEventListener('click',openPanel);
+$('#pclose').addEventListener('click',()=>{$('#panel').hidden=true});
+$('#mf').addEventListener('submit',async e=>{
+  e.preventDefault();showErr('','#perr');
+  const q=$('#mq').value.trim();if(!q)return;
+  $('#mgo').disabled=true;
   try{
     await loadMaps();
     const {places}=await Place.searchByText({textQuery:q,fields:['id','displayName','formattedAddress','location','viewport'],maxResultCount:5,region:'sg'});
-    if(!places.length){$('#picks').innerHTML='<div>没找到</div>';return}
-    $('#picks').innerHTML=places.map((p,i)=>`<button type="button" data-i="${i}">${esc(p.displayName)}<small>${esc(p.formattedAddress)}</small></button>`).join('');
-    $('#picks').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;pickMall(places[+b.dataset.i])};
-  }catch(err){showErr(err.message||String(err))}
-  finally{$('#go').disabled=false}
+    $('#picks').innerHTML=places.length?places.map((p,i)=>`<button type="button" data-i="${i}">${esc(p.displayName)}<small>${esc(p.formattedAddress)}</small></button>`).join(''):'<p class="empty">没找到</p>';
+    $('#picks').onclick=ev=>{const b=ev.target.closest('button');if(b)pickMall(places[+b.dataset.i])};
+  }catch(err){showErr(err.message||String(err),'#perr')}
+  finally{$('#mgo').disabled=false}
 });
-
 function pickMall(p){
-  const v=p.viewport?.toJSON?.();const c=p.location.toJSON();
-  st.mall={id:p.id,name:p.displayName,addr:p.formattedAddress||'',c,v};
-  LS.set('mall',st.mall);$('#picks').innerHTML='';$('#q').value='';
-  st.types.clear();scan(false);
+  st.mall={id:p.id,name:p.displayName,addr:p.formattedAddress||'',c:p.location.toJSON(),v:p.viewport?.toJSON?.()||null};
+  LS.set('mall',st.mall);$('#picks').innerHTML='';$('#mq').value='';$('#panel').hidden=true;
+  st.cat='全部';st.sub='';scan(false);
 }
 
 function boundsOf(m){
-  let {north,south,east,west}=m.v||{north:m.c.lat,south:m.c.lat,east:m.c.lng,west:m.c.lng};
-  const cy=(north+south)/2,cx=(east+west)/2;
-  let hy=Math.max((north-south)/2*1.15,0.0009),hx=Math.max((east-west)/2*1.15,0.0009);
-  hy=Math.min(hy,0.004);hx=Math.min(hx,0.004);
+  const v=m.v||{north:m.c.lat,south:m.c.lat,east:m.c.lng,west:m.c.lng};
+  const cy=(v.north+v.south)/2,cx=(v.east+v.west)/2;
+  const hy=Math.min(Math.max((v.north-v.south)/2*1.15,0.0009),0.004),hx=Math.min(Math.max((v.east-v.west)/2*1.15,0.0009),0.004);
   return {north:cy+hy,south:cy-hy,east:cx+hx,west:cx-hx};
 }
 
 async function scan(force){
-  const m=st.mall;if(!m)return;
-  const ck=`scan:${m.id}:${st.group}`;const hit=LS.get(ck,null);
+  const m=st.mall;if(!m){render();return}
+  const ck=`scan:${m.id}:${st.group}`,hit=LS.get(ck,null);
   if(!force&&hit&&Date.now()-hit.t<TTL){st.items=hit.items;render();return}
   showErr('');
   try{await loadMaps()}catch(e){showErr(e.message);return}
-  const qs=QUERIES[st.group],b=boundsOf(m),got=new Map();let done=0;
-  $('#status').hidden=false;$('#bar').hidden=false;$('#hint').hidden=true;$('#list').innerHTML='';
+  const qs=QUERIES[st.group],b=boundsOf(m),got=new Map();let done=0,fails=0;
+  $('#status').hidden=false;$('#list').innerHTML='';
   const tick=()=>{$('#stext').textContent=`正在扫描 ${m.name}… ${done}/${qs.length}，已找到 ${got.size} 家`;$('#pbar').style.width=done/qs.length*100+'%'};
   tick();
-  let fails=0;
-  const work=async q=>{
-    try{
-      const {places}=await Place.searchByText({textQuery:q,locationRestriction:b,fields:FIELDS,maxResultCount:20,language:'en',region:'sg'});
-      for(const p of places)if(p.businessStatus!=='CLOSED_PERMANENTLY'&&!got.has(p.id))got.set(p.id,slim(p));
-    }catch(e){fails++;if(fails===1)showErr('部分查询失败：'+(e.message||e))}
-    done++;tick();
-  };
   const queue=[...qs];
-  await Promise.all([0,1,2].map(async()=>{while(queue.length)await work(queue.shift())}));
+  await Promise.all([0,1,2].map(async()=>{while(queue.length){const q=queue.shift();
+    try{const {places}=await Place.searchByText({textQuery:q,locationRestriction:b,fields:FIELDS,maxResultCount:20,language:'en',region:'sg'});
+      for(const p of places)if(p.businessStatus!=='CLOSED_PERMANENTLY'&&!got.has(p.id))got.set(p.id,slim(p));
+    }catch(e){if(++fails===1)showErr('部分查询失败：'+(e.message||e))}
+    done++;tick()}}));
   st.items=[...got.values()];
   if(fails<qs.length)LS.set(ck,{t:Date.now(),items:st.items});
   $('#status').hidden=true;render();
@@ -200,76 +239,112 @@ function slim(p){
     per:oh?.periods?.map(x=>({o:x.open&&[x.open.day,x.open.hour,x.open.minute],c:x.close&&[x.close.day,x.close.hour,x.close.minute]}))||null,
     off:p.utcOffsetMinutes??null};
 }
-
 function openNow(it){
   if(!it.per||it.off==null)return null;
   if(it.per.length===1&&it.per[0].o&&!it.per[0].c)return true;
-  const d=new Date(Date.now()+it.off*6e4);
-  const now=d.getUTCDay()*1440+d.getUTCHours()*60+d.getUTCMinutes();
-  const W=7*1440,mw=a=>a[0]*1440+a[1]*60+a[2];
+  const d=new Date(Date.now()+it.off*6e4),now=d.getUTCDay()*1440+d.getUTCHours()*60+d.getUTCMinutes(),W=10080,mw=a=>a[0]*1440+a[1]*60+a[2];
   return it.per.some(p=>{if(!p.o||!p.c)return false;let o=mw(p.o),c=mw(p.c);if(c<=o)c+=W;return (now>=o&&now<c)||(now+W>=o&&now+W<c)});
 }
-
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
 function inMall(it){
   const m=st.mall,a=norm(it.addr);
   if(a.includes(norm(m.name)))return true;
-  const street=norm((m.addr.split(',')[0]||''));
+  const street=norm(m.addr.split(',')[0]||'');
   return street.length>5&&a.includes(street);
 }
 const unit=a=>(a.match(/#\s?[B\dL]{1,3}-[\w\/]+/i)||[''])[0].replace(/\s/g,'');
+const initials=n=>{const w=n.replace(/[^\p{L}\p{N}\s]/gu,' ').trim().split(/\s+/);return (w.length>1?w[0][0]+w[1][0]:n.slice(0,2)).toUpperCase()};
+const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
 
-function base(){
-  const f=st.f;
-  return st.items.filter(it=>(!f.inmall||inMall(it))&&(!f.r40||it.rating>=4)&&(!f.r45||it.rating>=4.5)&&(!f.c30||it.count>=30)&&(!f.open||openNow(it)===true));
+// 智能分：评论少的高分店向全体均值收缩
+function scorer(list){
+  const r=list.filter(i=>i.rating!=null),C=(r.length?r.reduce((s,i)=>s+i.rating,0)/r.length:4)-0.2,M=60;
+  return i=>i.rating==null?-1:(i.count*i.rating+M*C)/(i.count+M);
 }
 
 function render(){
-  const m=st.mall;if(!m)return;
-  $('#bar').hidden=false;$('#hint').hidden=true;
-  $('#mname').textContent=m.name;
-  document.querySelectorAll('#group button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===st.group));
-  document.querySelectorAll('#sort button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===st.sort));
-  const F=[['inmall','仅商场内'],['open','营业中'],['r40','4.0+'],['r45','4.5+'],['c30','评论≥30']];
-  $('#flt').innerHTML=F.map(([k,l])=>`<button type="button" class="chip" data-f="${k}" aria-pressed="${st.f[k]}">${l}</button>`).join('');
+  const g=st.group;
+  $('#grpname').textContent=g==='food'?'美食':'购物';
+  $('#locname').textContent=st.mall?st.mall.name:'选择商场';
+  if(!st.mall){$('#list').innerHTML='<div class="empty">点上面的定位选择一个商场</div>';$('#tabs').innerHTML='';return}
 
-  const pool=base();
-  const cnt={};pool.forEach(it=>cnt[it.type]=(cnt[it.type]||0)+1);
-  for(const t of [...st.types])if(!cnt[t])st.types.delete(t);
-  const tl=Object.entries(cnt).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
-  $('#types').innerHTML=`<button type="button" class="chip" data-t="" aria-pressed="${!st.types.size}">全部<i>${pool.length}</i></button>`+
-    tl.map(([t,n])=>`<button type="button" class="chip" data-t="${esc(t)}" aria-pressed="${st.types.has(t)}">${esc(t)}<i>${n}</i></button>`).join('');
+  const f=st.f,kw=st.kw.toLowerCase();
+  const all=st.items.map(it=>({...it,cat:catOf(g,it.type),open:openNow(it)}));
+  const pool=all.filter(it=>(!f.inmall||inMall(it))&&(!f.rated||it.rating!=null)&&(!f.r45||it.rating>=4.5)&&(!f.r40||it.rating>=4)&&
+    (!f.c100||it.count>=100)&&(!f.open||it.open===true)&&(!kw||it.name.toLowerCase().includes(kw)||it.type.toLowerCase().includes(kw)));
 
-  let list=st.types.size?pool.filter(it=>st.types.has(it.type)):pool;
-  const rated=list.filter(i=>i.rating!=null);
-  const C=(rated.length?rated.reduce((s,i)=>s+i.rating,0)/rated.length:4)-0.2,M=60;
-  const smart=i=>i.rating==null?-1:(i.count*i.rating+M*C)/(i.count+M);
-  const key={smart:i=>smart(i),rating:i=>i.rating==null?-1:i.rating*1e7+i.count,count:i=>i.count}[st.sort];
+  // 大类 tab
+  const order=[...CATS[g].map(c=>c[0]),'其他'],cc={};pool.forEach(i=>cc[i.cat]=(cc[i.cat]||0)+1);
+  const tabs=['全部',...order.filter(c=>cc[c])];
+  if(!tabs.includes(st.cat)){st.cat='全部';st.sub=''}
+  $('#tabs').innerHTML=tabs.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===st.cat}">${esc(c)}<i>${c==='全部'?pool.length:cc[c]}</i></button>`).join('');
+
+  let list=st.cat==='全部'?pool:pool.filter(i=>i.cat===st.cat);
+  const sc={};list.forEach(i=>sc[i.type]=(sc[i.type]||0)+1);
+  if(st.sub&&!sc[st.sub])st.sub='';
+  st.subs=Object.entries(sc).sort((a,b)=>b[1]-a[1]);
+  if(st.sub)list=list.filter(i=>i.type===st.sub);
+
+  // 榜单：在各大类内按智能分排名（评论≥20 才上榜）
+  const S=scorer(all),rank={};
+  for(const c of order){all.filter(i=>i.cat===c&&i.count>=20&&(!f.inmall||inMall(i))).sort((a,b)=>S(b)-S(a)).slice(0,3).forEach((i,k)=>rank[i.id]=[c,k+1])}
+
+  const key={smart:S,rating:i=>i.rating==null?-1:i.rating*1e7+i.count,count:i=>i.count}[st.sort];
   list=[...list].sort((a,b)=>key(b)-key(a));
-  $('#mcount').textContent=`共 ${st.items.length} 家 · 显示 ${list.length} 家`;
 
-  const col=r=>r==null?'#8a93a8':r>=4.5?'#0b7a4b':r>=4?'#2e6f8e':r>=3.5?'#b7791f':'#b3261e';
+  $('#dsub').textContent=st.sub||'分类';$('#dsub').classList.toggle('on',!!st.sub);
+  $('#dsort').textContent=SORTS[st.sort];$('#dsort').classList.toggle('on',st.sort!=='smart');
+  $('#dflt').classList.toggle('on',!f.inmall||f.rated);
+  $('#quick').innerHTML=QUICK.map(([k,l])=>`<button type="button" data-q="${k}" aria-pressed="${f[k]}">${l}</button>`).join('');
+
+  const where=st.mall.name;
   $('#list').innerHTML=list.length?list.map(it=>{
-    const o=openNow(it);
-    const meta=[`<span>${esc(it.type)}</span>`,it.count?`<span>${it.count.toLocaleString()} 条评论</span>`:'<span>暂无评论</span>',
-      it.price&&PRICE[it.price]?`<span>${PRICE[it.price]}</span>`:'',unit(it.addr)?`<span>${esc(unit(it.addr))}</span>`:''].join('');
+    const pct=it.rating==null?0:it.rating/5*100,rk=rank[it.id];
     return `<a class="card" href="${esc(it.uri)}" target="_blank" rel="noopener">
-      <div class="score" style="background:${col(it.rating)}"><div>${it.rating!=null?it.rating.toFixed(1):'–'}</div></div>
-      <div><div class="nm">${esc(it.name)}</div><div class="meta">${meta}</div>
-      ${o==null?'':`<div class="op ${o?'y':'n'}">${o?'营业中':'已打烊'}</div>`}</div></a>`}).join('')
-    :`<div class="empty">没有符合条件的店。${st.f.inmall&&st.items.length?'<br>试试关掉“仅商场内”。':''}</div>`;
+      <div class="thumb" style="background:hsl(${hue(it.name)} 55% 48%)"><b>${esc(initials(it.name))}</b></div>
+      <div>
+        <div class="r1"><div class="nm">${esc(it.name)}</div>${it.open==null?'':`<span class="st ${it.open?'y':'n'}">${it.open?'营业中':'已打烊'}</span>`}</div>
+        <div class="r2"><span class="stars">★★★★★<i style="width:${pct}%">★★★★★</i></span>
+          ${it.rating!=null?`<span class="rt">${it.rating.toFixed(1)}</span>`:'<span>暂无评分</span>'}
+          <span>${it.count.toLocaleString()}条</span>${it.price&&PRICE[it.price]?`<span>${PRICE[it.price]}</span>`:''}</div>
+        <div class="r3"><span>${esc(it.type)}</span>${unit(it.addr)?`<span>${esc(unit(it.addr))}</span>`:''}</div>
+        ${rk?`<div class="tag"><em>榜</em>${esc(where)} ${esc(rk[0])}榜第${rk[1]}名</div>`:''}
+      </div></a>`}).join('')
+    :`<div class="empty">没有符合条件的店${f.inmall&&st.items.length?'<br>可以在“筛选”里关掉“仅显示商场内”':''}</div>`;
 }
 
-$('#group').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.g===st.group)return;st.group=b.dataset.g;st.types.clear();scan(false)});
-$('#sort').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.sort=b.dataset.s;render()});
-$('#flt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.f;st.f[k]=!st.f[k];
-  if(k==='r40'&&st.f.r40)st.f.r45=false;if(k==='r45'&&st.f.r45)st.f.r40=false;render()});
-$('#types').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;
-  if(!t)st.types.clear();else st.types.has(t)?st.types.delete(t):st.types.add(t);render()});
+// —— 下拉面板
+function openSheet(kind){
+  if(sheet===kind){closeSheet();return}
+  sheet=kind;let h='';
+  if(kind==='sub')h=`<button class="opt" type="button" data-v="" aria-pressed="${!st.sub}">全部${st.cat==='全部'?'':esc(st.cat)}</button>`+
+    (st.subs||[]).map(([t,n])=>`<button class="opt" type="button" data-v="${esc(t)}" aria-pressed="${t===st.sub}">${esc(t)}<i>${n}</i></button>`).join('');
+  if(kind==='sort')h=Object.entries(SORTS).map(([k,l])=>`<button class="opt" type="button" data-v="${k}" aria-pressed="${k===st.sort}">${l}${k==='smart'?'<i>评论少的高分店会靠后</i>':''}</button>`).join('');
+  if(kind==='flt')h=FLT.map(([k,l])=>`<button class="opt" type="button" data-v="${k}" aria-pressed="${st.f[k]}">${l}</button>`).join('');
+  if(kind==='grp')h=[['food','美食'],['shop','购物与服务']].map(([k,l])=>`<button class="opt" type="button" data-v="${k}" aria-pressed="${k===st.group}">${l}</button>`).join('');
+  $('#sheet').innerHTML=h;$('#sheet').hidden=false;$('#mask').hidden=false;
+  if(kind==='grp')$('#stick').scrollIntoView({block:'start'});
+}
+function closeSheet(){sheet=null;$('#sheet').hidden=true;$('#mask').hidden=true}
+$('#mask').addEventListener('click',closeSheet);
+document.querySelector('.drops').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openSheet(b.dataset.d)});
+$('#grp').addEventListener('click',()=>openSheet('grp'));
+$('#sheet').addEventListener('click',e=>{
+  const b=e.target.closest('button.opt');if(!b)return;const v=b.dataset.v;
+  if(sheet==='sub'){st.sub=v;closeSheet()}
+  else if(sheet==='sort'){st.sort=v;closeSheet()}
+  else if(sheet==='flt'){st.f[v]=!st.f[v];b.setAttribute('aria-pressed',st.f[v])}
+  else if(sheet==='grp'){closeSheet();if(v!==st.group){st.group=v;LS.set('group',v);st.cat='全部';st.sub='';scan(false);return}}
+  render();
+});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.cat=b.dataset.c;st.sub='';render()});
+$('#quick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.q;st.f[k]=!st.f[k];
+  if(k==='r45'&&st.f.r45)st.f.r40=false;if(k==='r40'&&st.f.r40)st.f.r45=false;render()});
+$('#sf').addEventListener('submit',e=>{e.preventDefault();st.kw=$('#kw').value.trim();$('#kw').blur();render()});
+$('#kw').addEventListener('input',e=>{if(!e.target.value){st.kw='';render()}});
 $('#refresh').addEventListener('click',()=>scan(true));
 
-if(st.mall)scan(false);
-window.__test={st,render,slim,openNow};
+if(st.mall)scan(false);else{render();openPanel()}
 }
 </script>
 </body>
