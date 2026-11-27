@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="商场目录">
+<meta name="theme-color" content="#0b1f4b">
+<title>商场店铺目录</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6fa,#070f26);--card:light-dark(#fff,#0f1a38);--ink:light-dark(#121826,#e8ecf6);
+--mute:light-dark(#5b6478,#9aa5c0);--line:light-dark(#e1e6ef,#1e2a4d);--band:#0b1f4b;--acc:#e0115f;
+--chip:light-dark(#eef1f7,#16224a);--ok:light-dark(#137a3e,#4cd685);--bad:light-dark(#b3261e,#ff8a80)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+header{background:var(--band);color:#fff;padding:calc(env(safe-area-inset-top) + 18px) max(16px,env(safe-area-inset-right)) 18px max(16px,env(safe-area-inset-left))}
+h1{font:700 26px/1.1 "Red Hat Display",sans-serif;margin:0 0 12px}
+h1 small{display:block;font:500 14px "Red Hat Text",sans-serif;opacity:.75;margin-top:4px}
+.search{display:flex;gap:8px}
+.search input{flex:1;height:46px;border-radius:12px;border:0;padding:0 14px;font-size:16px;background:#fff;color:#121826}
+.btn{height:46px;padding:0 16px;border-radius:12px;border:0;background:var(--acc);color:#fff;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.picks{display:grid;gap:6px;margin-top:10px}
+.picks button{text-align:left;border:0;border-radius:10px;padding:10px 12px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
+.picks small{display:block;opacity:.7}
+details.set{margin-top:10px;font-size:14px}
+details.set summary{cursor:pointer;opacity:.85;min-height:32px;display:flex;align-items:center}
+details.set input{width:100%;height:42px;border-radius:10px;border:0;padding:0 12px;margin:6px 0;font-size:16px}
+details.set p{margin:4px 0;opacity:.8}
+main{padding:0 max(12px,env(safe-area-inset-left)) calc(24px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 8px;border-bottom:1px solid var(--line)}
+.mall{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.mall b{font:700 19px "Red Hat Display",sans-serif}
+.mall span{color:var(--mute);font-size:13px}
+.seg{display:flex;background:var(--chip);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;height:38px;border-radius:9px;font-weight:600;font-size:14px;cursor:pointer;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.row{display:flex;gap:8px;margin-top:8px;align-items:center}
+.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.scroll::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;height:36px;padding:0 12px;font-size:14px;cursor:pointer;white-space:nowrap}
+.chip i{font-style:normal;color:var(--mute);margin-left:4px;font-size:12px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed=true] i{color:inherit;opacity:.7}
+.lbl{flex:none;font-size:13px;color:var(--mute)}
+.status{padding:14px 2px;color:var(--mute);font-size:14px}
+.prog{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
+.prog div{height:100%;background:var(--acc);width:0;transition:width .2s}
+.list{display:grid;gap:8px;margin-top:10px}
+.card{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-decoration:none;color:inherit}
+.score{height:52px;border-radius:12px;display:grid;place-items:center;font:700 20px "Red Hat Display",sans-serif;color:#fff;line-height:1}
+.score small{font:500 10px "Red Hat Text",sans-serif;opacity:.85}
+.nm{font-weight:600;font-size:16px;line-height:1.3}
+.meta{font-size:13px;color:var(--mute);margin-top:2px}
+.meta span+span::before{content:" · "}
+.op{font-size:13px;margin-top:2px}
+.op.y{color:var(--ok)}.op.n{color:var(--bad)}
+.empty{text-align:center;padding:40px 12px;color:var(--mute)}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:20px 0}
+.err{background:light-dark(#fde8ec,#3a0f1f);color:var(--bad);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:14px}
+@media (prefers-reduced-motion:reduce){.prog div{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>商场店铺目录<small>按细分类筛选，按评分排序</small></h1>
+  <form class="search" id="f">
+    <input id="q" placeholder="商场名，如 AMK Hub" autocomplete="off" enterkeyhint="search">
+    <button class="btn" id="go">搜索</button>
+  </form>
+  <div class="picks" id="picks"></div>
+  <details class="set" id="set">
+    <summary>API key 设置</summary>
+    <input id="key" placeholder="Google Maps API key" autocomplete="off" spellcheck="false">
+    <p>key 只存在这台设备的浏览器里。需要在 Google Cloud 开启 Maps JavaScript API 和 Places API (New)。</p>
+  </details>
+</header>
+<main>
+  <div id="err"></div>
+  <div class="bar" id="bar" hidden>
+    <div class="mall"><div><b id="mname"></b><br><span id="mcount"></span></div><button class="btn ghost" id="refresh" type="button">刷新</button></div>
+    <div class="seg" id="group">
+      <button type="button" data-g="food" aria-pressed="true">吃喝</button>
+      <button type="button" data-g="shop" aria-pressed="false">购物与服务</button>
+    </div>
+    <div class="seg" id="sort" style="margin-top:8px">
+      <button type="button" data-s="smart" aria-pressed="true">综合</button>
+      <button type="button" data-s="rating" aria-pressed="false">评分</button>
+      <button type="button" data-s="count" aria-pressed="false">评论数</button>
+    </div>
+    <div class="row"><span class="lbl">筛选</span><div class="scroll" id="flt"></div></div>
+    <div class="row"><span class="lbl">分类</span><div class="scroll" id="types"></div></div>
+  </div>
+  <div class="status" id="status" hidden><span id="stext"></span><div class="prog"><div id="pbar"></div></div></div>
+  <div class="list" id="list"></div>
+  <div class="empty" id="hint">输入商场名开始。<br>“综合”排序会让评论太少的高分店往后排。</div>
+  <footer>数据来自 Google Maps</footer>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const QUERIES={
+  food:['restaurant','cafe','coffee','bakery','dessert','bubble tea','juice','fast food','food court','hawker','japanese restaurant','chinese restaurant','korean restaurant','western restaurant','thai restaurant','noodles','hotpot','snacks'],
+  shop:['shop','clothing store','shoe store','cosmetics','beauty salon','hair salon','pharmacy','supermarket','electronics store','mobile phone shop','bookstore','optician','jewelry store','gift shop','toy store','sports store','bank','clinic','tuition centre']
+};
+const FIELDS=['id','displayName','rating','userRatingCount','primaryType','primaryTypeDisplayName','priceLevel','formattedAddress','googleMapsURI','location','regularOpeningHours','utcOffsetMinutes','businessStatus'];
+const PRICE={FREE:'免费',INEXPENSIVE:'$',MODERATE:'$$',EXPENSIVE:'$$$',VERY_EXPENSIVE:'$$$$'};
+const TTL=7*864e5;
+
+const st={key:LS.get('key',''),mall:LS.get('mall',null),group:'food',sort:'smart',types:new Set(),
+  f:{r40:false,r45:false,open:false,inmall:true,c30:false},items:[]};
+let Place=null;
+
+const showErr=m=>{$('#err').innerHTML=m?`<div class="err">${esc(m)}</div>`:''};
+$('#key').value=st.key;
+if(!st.key)$('#set').open=true;
+$('#key').addEventListener('change',e=>{st.key=e.target.value.trim();LS.set('key',st.key);Place=null});
+
+function loadMaps(){
+  if(Place)return Promise.resolve(Place);
+  if(!st.key){$('#set').open=true;return Promise.reject(new Error('先填 API key'))}
+  return new Promise((res,rej)=>{
+    window.gm_authFailure=()=>rej(new Error('API key 无效或没开通相应 API'));
+    window.__mapsReady=async()=>{try{({Place}=await google.maps.importLibrary('places'));res(Place)}catch(e){rej(e)}};
+    const s=document.createElement('script');
+    s.src=`https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(st.key)}&v=weekly&language=en&loading=async&callback=__mapsReady`;
+    s.onerror=()=>rej(new Error('地图脚本加载失败，检查网络'));
+    document.head.appendChild(s);
+  });
+}
+
+// 商场搜索
+$('#f').addEventListener('submit',async e=>{
+  e.preventDefault();showErr('');
+  const q=$('#q').value.trim();if(!q)return;
+  $('#go').disabled=true;
+  try{
+    await loadMaps();
+    const {places}=await Place.searchText({textQuery:q,fields:['id','displayName','formattedAddress','location','viewport'],maxResultCount:5,region:'sg'});
+    if(!places.length){$('#picks').innerHTML='<div>没找到</div>';return}
+    $('#picks').innerHTML=places.map((p,i)=>`<button type="button" data-i="${i}">${esc(p.displayName)}<small>${esc(p.formattedAddress)}</small></button>`).join('');
+    $('#picks').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;pickMall(places[+b.dataset.i])};
+  }catch(err){showErr(err.message||String(err))}
+  finally{$('#go').disabled=false}
+});
+
+function pickMall(p){
+  const v=p.viewport?.toJSON?.();const c=p.location.toJSON();
+  st.mall={id:p.id,name:p.displayName,addr:p.formattedAddress||'',c,v};
+  LS.set('mall',st.mall);$('#picks').innerHTML='';$('#q').value='';
+  st.types.clear();scan(false);
+}
+
+function boundsOf(m){
+  let {north,south,east,west}=m.v||{north:m.c.lat,south:m.c.lat,east:m.c.lng,west:m.c.lng};
+  const cy=(north+south)/2,cx=(east+west)/2;
+  let hy=Math.max((north-south)/2*1.15,0.0009),hx=Math.max((east-west)/2*1.15,0.0009);
+  hy=Math.min(hy,0.004);hx=Math.min(hx,0.004);
+  return {north:cy+hy,south:cy-hy,east:cx+hx,west:cx-hx};
+}
+
+async function scan(force){
+  const m=st.mall;if(!m)return;
+  const ck=`scan:${m.id}:${st.group}`;const hit=LS.get(ck,null);
+  if(!force&&hit&&Date.now()-hit.t<TTL){st.items=hit.items;render();return}
+  showErr('');
+  try{await loadMaps()}catch(e){showErr(e.message);return}
+  const qs=QUERIES[st.group],b=boundsOf(m),got=new Map();let done=0;
+  $('#status').hidden=false;$('#bar').hidden=false;$('#hint').hidden=true;$('#list').innerHTML='';
+  const tick=()=>{$('#stext').textContent=`正在扫描 ${m.name}… ${done}/${qs.length}，已找到 ${got.size} 家`;$('#pbar').style.width=done/qs.length*100+'%'};
+  tick();
+  let fails=0;
+  const work=async q=>{
+    try{
+      const {places}=await Place.searchText({textQuery:q,locationRestriction:b,fields:FIELDS,maxResultCount:20,language:'en',region:'sg'});
+      for(const p of places)if(p.businessStatus!=='CLOSED_PERMANENTLY'&&!got.has(p.id))got.set(p.id,slim(p));
+    }catch(e){fails++;if(fails===1)showErr('部分查询失败：'+(e.message||e))}
+    done++;tick();
+  };
+  const queue=[...qs];
+  await Promise.all([0,1,2].map(async()=>{while(queue.length)await work(queue.shift())}));
+  st.items=[...got.values()];
+  if(fails<qs.length)LS.set(ck,{t:Date.now(),items:st.items});
+  $('#status').hidden=true;render();
+}
+
+function slim(p){
+  const oh=p.regularOpeningHours;
+  return {id:p.id,name:p.displayName,rating:p.rating??null,count:p.userRatingCount??0,
+    type:p.primaryTypeDisplayName||(p.primaryType||'Other').replace(/_/g,' ').replace(/^\w/,c=>c.toUpperCase()),
+    price:p.priceLevel||null,addr:p.formattedAddress||'',uri:p.googleMapsURI||'',
+    per:oh?.periods?.map(x=>({o:x.open&&[x.open.day,x.open.hour,x.open.minute],c:x.close&&[x.close.day,x.close.hour,x.close.minute]}))||null,
+    off:p.utcOffsetMinutes??null};
+}
+
+function openNow(it){
+  if(!it.per||it.off==null)return null;
+  if(it.per.length===1&&it.per[0].o&&!it.per[0].c)return true;
+  const d=new Date(Date.now()+it.off*6e4);
+  const now=d.getUTCDay()*1440+d.getUTCHours()*60+d.getUTCMinutes();
+  const W=7*1440,mw=a=>a[0]*1440+a[1]*60+a[2];
+  return it.per.some(p=>{if(!p.o||!p.c)return false;let o=mw(p.o),c=mw(p.c);if(c<=o)c+=W;return (now>=o&&now<c)||(now+W>=o&&now+W<c)});
+}
+
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+function inMall(it){
+  const m=st.mall,a=norm(it.addr);
+  if(a.includes(norm(m.name)))return true;
+  const street=norm((m.addr.split(',')[0]||''));
+  return street.length>5&&a.includes(street);
+}
+const unit=a=>(a.match(/#\s?[B\dL]{1,3}-[\w\/]+/i)||[''])[0].replace(/\s/g,'');
+
+function base(){
+  const f=st.f;
+  return st.items.filter(it=>(!f.inmall||inMall(it))&&(!f.r40||it.rating>=4)&&(!f.r45||it.rating>=4.5)&&(!f.c30||it.count>=30)&&(!f.open||openNow(it)===true));
+}
+
+function render(){
+  const m=st.mall;if(!m)return;
+  $('#bar').hidden=false;$('#hint').hidden=true;
+  $('#mname').textContent=m.name;
+  document.querySelectorAll('#group button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===st.group));
+  document.querySelectorAll('#sort button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===st.sort));
+  const F=[['inmall','仅商场内'],['open','营业中'],['r40','4.0+'],['r45','4.5+'],['c30','评论≥30']];
+  $('#flt').innerHTML=F.map(([k,l])=>`<button type="button" class="chip" data-f="${k}" aria-pressed="${st.f[k]}">${l}</button>`).join('');
+
+  const pool=base();
+  const cnt={};pool.forEach(it=>cnt[it.type]=(cnt[it.type]||0)+1);
+  for(const t of [...st.types])if(!cnt[t])st.types.delete(t);
+  const tl=Object.entries(cnt).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+  $('#types').innerHTML=`<button type="button" class="chip" data-t="" aria-pressed="${!st.types.size}">全部<i>${pool.length}</i></button>`+
+    tl.map(([t,n])=>`<button type="button" class="chip" data-t="${esc(t)}" aria-pressed="${st.types.has(t)}">${esc(t)}<i>${n}</i></button>`).join('');
+
+  let list=st.types.size?pool.filter(it=>st.types.has(it.type)):pool;
+  const rated=list.filter(i=>i.rating!=null);
+  const C=(rated.length?rated.reduce((s,i)=>s+i.rating,0)/rated.length:4)-0.2,M=60;
+  const smart=i=>i.rating==null?-1:(i.count*i.rating+M*C)/(i.count+M);
+  const key={smart:i=>smart(i),rating:i=>i.rating==null?-1:i.rating*1e7+i.count,count:i=>i.count}[st.sort];
+  list=[...list].sort((a,b)=>key(b)-key(a));
+  $('#mcount').textContent=`共 ${st.items.length} 家 · 显示 ${list.length} 家`;
+
+  const col=r=>r==null?'#8a93a8':r>=4.5?'#0b7a4b':r>=4?'#2e6f8e':r>=3.5?'#b7791f':'#b3261e';
+  $('#list').innerHTML=list.length?list.map(it=>{
+    const o=openNow(it);
+    const meta=[`<span>${esc(it.type)}</span>`,it.count?`<span>${it.count.toLocaleString()} 条评论</span>`:'<span>暂无评论</span>',
+      it.price&&PRICE[it.price]?`<span>${PRICE[it.price]}</span>`:'',unit(it.addr)?`<span>${esc(unit(it.addr))}</span>`:''].join('');
+    return `<a class="card" href="${esc(it.uri)}" target="_blank" rel="noopener">
+      <div class="score" style="background:${col(it.rating)}"><div>${it.rating!=null?it.rating.toFixed(1):'–'}</div></div>
+      <div><div class="nm">${esc(it.name)}</div><div class="meta">${meta}</div>
+      ${o==null?'':`<div class="op ${o?'y':'n'}">${o?'营业中':'已打烊'}</div>`}</div></a>`}).join('')
+    :`<div class="empty">没有符合条件的店。${st.f.inmall&&st.items.length?'<br>试试关掉“仅商场内”。':''}</div>`;
+}
+
+$('#group').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.g===st.group)return;st.group=b.dataset.g;st.types.clear();scan(false)});
+$('#sort').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.sort=b.dataset.s;render()});
+$('#flt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.f;st.f[k]=!st.f[k];
+  if(k==='r40'&&st.f.r40)st.f.r45=false;if(k==='r45'&&st.f.r45)st.f.r40=false;render()});
+$('#types').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;
+  if(!t)st.types.clear();else st.types.has(t)?st.types.delete(t):st.types.add(t);render()});
+$('#refresh').addEventListener('click',()=>scan(true));
+
+if(st.mall)scan(false);
+window.__test={st,render,slim,openNow};
+}
+</script>
+</body>
+</html>
